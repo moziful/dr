@@ -12,17 +12,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Dr. Rakib Azad | Consultant Physician & Specialist Practice",
-  description: "Official medical consultation platform of Dr. Rakib Azad. Book in-person visits, telemedicine video consultations, e-prescriptions, and real-time waiting room queue tracking.",
+  title: "ডাঃ রাকিব আজাদ | কনসালট্যান্ট ফিজিশিয়ান (মেডিসিন বিশেষজ্ঞ, ঢাকা)",
+  description: "ডাঃ রাকিব আজাদ (MBBS, FCPS Medicine, BMDC Reg: A-78421) — মেডিসিন, ডায়াবেটিস ও উচ্চ রক্তচাপ বিশেষজ্ঞ। ঢাকা গ্রীন রোড চেম্বার সিরিয়াল, লাইভ ওয়েটিং রুম ও ভিডিও টেলিমেডিসিন।",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased bg-slate-950`}
+      lang="bn"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased bg-slate-50 text-slate-900`}
     >
-      <body className="min-h-full flex flex-col bg-slate-950 text-slate-100">{children}</body>
+      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 selection:bg-teal-500 selection:text-white">
+        {children}
+      </body>
     </html>
   );
 }

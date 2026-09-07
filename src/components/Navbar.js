@@ -2,69 +2,88 @@
 
 export default function Navbar({ onBookClick, activeTab, setActiveTab }) {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="w-full bg-[#FFF7F2]/90 backdrop-blur-md border-b border-rose-100/60 sticky top-0 z-40">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         
-        {/* Brand */}
+        {/* Logo / Brand (Docta inspired) */}
         <button
           onClick={() => setActiveTab('overview')}
-          className="flex items-center gap-3 text-left cursor-pointer"
+          className="flex items-center gap-3 text-left group cursor-pointer"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 text-white font-black text-xl">
-            Rx
+          <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-200 via-rose-300 to-indigo-300 flex items-center justify-center p-0.5 shadow-sm">
+            <div className="w-full h-full bg-white/90 rounded-full flex flex-col items-center justify-center">
+              <span className="font-black text-xs text-[#2D2150] tracking-tighter leading-none">Docta</span>
+              <span className="text-[7px] text-[#5D4E8C] font-bold uppercase tracking-widest leading-none mt-0.5">Azad</span>
+            </div>
           </div>
           <div>
-            <div className="font-extrabold tracking-tight text-white flex items-center gap-2">
+            <span className="font-extrabold text-lg text-[#2D2150] tracking-tight block group-hover:text-[#5D4E8C] transition">
               Dr. Rakib Azad
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            </div>
-            <p className="text-[10px] text-slate-400 font-medium tracking-wider uppercase">
-              Consultant Physician &middot; Clinical Specialist
-            </p>
+            </span>
+            <span className="text-[10px] text-slate-500 font-semibold block -mt-0.5">
+              MBBS (DMC), FCPS (Medicine) &middot; BMDC A-78421
+            </span>
           </div>
         </button>
 
-        {/* Navigation Tabs */}
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-900/60 border border-slate-800 p-1 rounded-xl">
-          {[
-            { id: 'overview', label: 'Overview' },
-            { id: 'triage', label: 'Symptom Triage' },
-            { id: 'calculator', label: 'Health Calculator' },
-            { id: 'services', label: 'Services' },
-            { id: 'queue', label: 'Live Queue' },
-            { id: 'prescriptions', label: 'Prescriptions' },
-            { id: 'telemed', label: 'Telemedicine' },
-            { id: 'admin', label: 'Clinic Panel' }
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                activeTab === tab.id
-                  ? 'bg-sky-500 text-white shadow-md shadow-sky-500/25'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        {/* Navigation Links */}
+        <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#3D3160]">
+          <button
+            onClick={() => setActiveTab('overview')}
+            className={`transition cursor-pointer ${
+              activeTab === 'overview' ? 'text-[#5D4E8C] font-bold' : 'hover:text-[#5D4E8C]'
+            }`}
+          >
+            Home
+          </button>
+          <button
+            onClick={() => setActiveTab('services')}
+            className={`transition cursor-pointer ${
+              activeTab === 'services' ? 'text-[#5D4E8C] font-bold' : 'hover:text-[#5D4E8C]'
+            }`}
+          >
+            Services
+          </button>
+          <button
+            onClick={() => setActiveTab('triage')}
+            className={`transition cursor-pointer ${
+              activeTab === 'triage' ? 'text-[#5D4E8C] font-bold' : 'hover:text-[#5D4E8C]'
+            }`}
+          >
+            Question &amp; Answers
+          </button>
+          <button
+            onClick={() => setActiveTab('queue')}
+            className={`transition cursor-pointer ${
+              activeTab === 'queue' ? 'text-[#5D4E8C] font-bold' : 'hover:text-[#5D4E8C]'
+            }`}
+          >
+            Live Queue
+          </button>
+          <button
+            onClick={() => setActiveTab('prescriptions')}
+            className={`transition cursor-pointer ${
+              activeTab === 'prescriptions' ? 'text-[#5D4E8C] font-bold' : 'hover:text-[#5D4E8C]'
+            }`}
+          >
+            Prescriptions
+          </button>
         </nav>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-3">
-          <a
-            href="tel:+8801700000000"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-400 bg-rose-950/40 border border-rose-900/60 hover:bg-rose-900/30 transition"
-          >
-            <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-            Emergency: 10666
-          </a>
+        {/* Right Call Now & Login / Book Serial */}
+        <div className="flex items-center gap-5">
+          <div className="hidden sm:block text-right">
+            <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Call Now</span>
+            <a href="tel:16263" className="text-xs font-bold text-[#2D2150] hover:text-[#5D4E8C]">
+              16263 / (017) 000-0000
+            </a>
+          </div>
 
           <button
             onClick={onBookClick}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 shadow-md shadow-sky-500/20 active:scale-95 transition cursor-pointer"
+            className="px-6 py-2.5 rounded-full border border-slate-300 text-xs font-bold text-[#2D2150] bg-white hover:bg-[#5D4E8C] hover:text-white hover:border-[#5D4E8C] transition shadow-xs cursor-pointer"
           >
-            + Book Appointment
+            Book Serial
           </button>
         </div>
 

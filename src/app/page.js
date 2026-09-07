@@ -21,7 +21,7 @@ export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-sky-500 selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-[#5D4E8C] selection:text-white">
       
       {/* Top Navigation */}
       <Navbar
@@ -49,14 +49,14 @@ export default function Home() {
         )}
 
         {activeTab === 'triage' && (
-          <div className="pt-6">
+          <div className="pt-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <SymptomChecker onBookClick={() => setIsModalOpen(true)} />
             <HealthCalculator onBookClick={() => setIsModalOpen(true)} />
           </div>
         )}
 
         {activeTab === 'calculator' && (
-          <div className="pt-6">
+          <div className="pt-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <HealthCalculator onBookClick={() => setIsModalOpen(true)} />
           </div>
         )}
@@ -80,12 +80,6 @@ export default function Home() {
           </div>
         )}
 
-        {activeTab === 'telemed' && (
-          <div className="pt-6">
-            <TelemedicineRoom />
-          </div>
-        )}
-
         {activeTab === 'admin' && (
           <div className="pt-6">
             <AdminPanel />
@@ -97,7 +91,7 @@ export default function Home() {
       <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2">
         <button
           onClick={() => setIsModalOpen(true)}
-          className="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-black text-xs shadow-2xl shadow-sky-500/40 border border-sky-400/30 flex items-center gap-2 transform hover:scale-105 active:scale-95 transition cursor-pointer"
+          className="px-6 py-3.5 rounded-full bg-[#5D4E8C] hover:bg-[#4E3E7A] text-white font-bold text-xs shadow-xl shadow-[#5D4E8C]/30 flex items-center gap-2 transform hover:scale-105 active:scale-95 transition cursor-pointer"
         >
           <span>📅</span>
           <span>Book Appointment</span>
