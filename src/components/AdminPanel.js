@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 import { fetchAppointments, updateAppointmentStatus, advanceQueue, fetchActiveQueue } from '../services/api';
 
-export default function AdminPanel() {
+export default function AdminPanel({ lang = 'bn' }) {
+  const isBn = lang === 'bn';
   const [appointments, setAppointments] = useState([]);
   const [queueState, setQueueState] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -31,20 +32,20 @@ export default function AdminPanel() {
   const handleAdvanceQueue = async () => {
     try {
       const res = await advanceQueue();
-      setActionMsg(`Queue advanced! Serving token #${res.servingToken} (${res.patientName})`);
+      setActionMsg(isBn ? `সিরিয়াল অগ্রবর্তী হয়েছে! টোকেন #${res.servingToken} (${res.patientName})` : `Queue advanced! Serving token #${res.servingToken} (${res.patientName})`);
       await loadData();
     } catch (err) {
-      setActionMsg(err.message || 'Failed to advance queue');
+      setActionMsg(err.message || (isBn ? 'সিরিয়াল কল করা যায়নি' : 'Failed to advance queue'));
     }
   };
 
   const handleStatusChange = async (id, newStatus) => {
     try {
       await updateAppointmentStatus(id, newStatus);
-      setActionMsg(`Appointment #${id} updated to ${newStatus}`);
+      setActionMsg(isBn ? `সিরিয়াল #${id} এর স্ট্যাটাস পরিবর্তিত হয়ে ${newStatus} হয়েছে` : `Appointment #${id} updated to ${newStatus}`);
       await loadData();
     } catch (err) {
-      setActionMsg(err.message || 'Failed to update status');
+      setActionMsg(err.message || (isBn ? 'স্ট্যাটাস পরিবর্তন করা যায়নি' : 'Failed to update status'));
     }
   };
 
@@ -57,22 +58,24 @@ export default function AdminPanel() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-950/70 text-amber-400 border border-amber-800/80 mb-2">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              Doctor &amp; Staff Administration
+              {isBn ? 'ডাক্তার ও স্টাফ অ্যাডমিন প্যানেল' : 'Doctor & Staff Administration'}
             </div>
-            <h2 className="text-3xl font-extrabold text-white tracking-tight">
-              Clinic Operations &amp; Queue Control
+            <h2 className={`text-3xl font-extrabold text-white tracking-tight ${isBn ? 'font-bengali' : 'font-sans'}`}>
+              {isBn ? 'চেম্বার অপারেশন ও লাইভ কিউ কন্ট্রোল' : 'Clinic Operations & Queue Control'}
             </h2>
-            <p className="text-slate-400 text-xs sm:text-sm">
-              Manage patient consultations, call next tokens in real-time, and monitor IoT hardware.
+            <p className={`text-slate-400 text-xs sm:text-sm ${isBn ? 'font-bengali' : 'font-sans'}`}>
+              {isBn
+                ? 'রোগীদের সিরিয়াল ম্যানেজ করুন, পরবর্তী টোকেন কল করুন এবং চেম্বারের স্ক্রিন আপডেট করুন।'
+                : 'Manage patient appointments, call next tokens in real-time, and monitor IoT hardware.'}
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <button
               onClick={handleAdvanceQueue}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-xs shadow-lg shadow-emerald-500/20 active:scale-95 transition cursor-pointer flex items-center gap-2"
+              className={`px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-xs shadow-lg shadow-emerald-500/20 active:scale-95 transition cursor-pointer flex items-center gap-2 ${isBn ? 'font-bengali' : 'font-sans'}`}
             >
-              📢 Call Next Patient
+              📢 {isBn ? 'পরবর্তী রোগী কল করুন' : 'Call Next Patient'}
             </button>
             <button
               onClick={loadData}

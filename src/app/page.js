@@ -19,6 +19,7 @@ import AppointmentBookingModal from '../components/AppointmentBookingModal';
 export default function Home() {
   const [activeTab, setActiveTab] = useState('overview');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [lang, setLang] = useState('bn');
 
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-[#5D4E8C] selection:text-white">
@@ -28,6 +29,8 @@ export default function Home() {
         onBookClick={() => setIsModalOpen(true)}
         activeTab={activeTab}
         setActiveTab={setActiveTab}
+        lang={lang}
+        setLang={setLang}
       />
 
       {/* Main Content Areas based on activeTab */}
@@ -37,52 +40,53 @@ export default function Home() {
             <HeroSection
               onBookClick={() => setIsModalOpen(true)}
               onViewQueueClick={() => setActiveTab('queue')}
+              lang={lang}
             />
-            <DoctorProfile onBookClick={() => setIsModalOpen(true)} />
-            <SymptomChecker onBookClick={() => setIsModalOpen(true)} />
-            <ServicesSection onBookClick={() => setIsModalOpen(true)} />
-            <HealthCalculator onBookClick={() => setIsModalOpen(true)} />
-            <LiveQueueTracker onBookClick={() => setIsModalOpen(true)} />
-            <Testimonials />
-            <ContactLocation />
+            <DoctorProfile onBookClick={() => setIsModalOpen(true)} lang={lang} />
+            <SymptomChecker onBookClick={() => setIsModalOpen(true)} lang={lang} />
+            <ServicesSection onBookClick={() => setIsModalOpen(true)} lang={lang} />
+            <HealthCalculator onBookClick={() => setIsModalOpen(true)} lang={lang} />
+            <LiveQueueTracker onBookClick={() => setIsModalOpen(true)} lang={lang} />
+            <Testimonials lang={lang} />
+            <ContactLocation lang={lang} />
           </>
         )}
 
         {activeTab === 'triage' && (
           <div className="pt-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <SymptomChecker onBookClick={() => setIsModalOpen(true)} />
-            <HealthCalculator onBookClick={() => setIsModalOpen(true)} />
+            <SymptomChecker onBookClick={() => setIsModalOpen(true)} lang={lang} />
+            <HealthCalculator onBookClick={() => setIsModalOpen(true)} lang={lang} />
           </div>
         )}
 
         {activeTab === 'calculator' && (
           <div className="pt-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <HealthCalculator onBookClick={() => setIsModalOpen(true)} />
+            <HealthCalculator onBookClick={() => setIsModalOpen(true)} lang={lang} />
           </div>
         )}
 
         {activeTab === 'services' && (
           <div className="pt-6">
-            <ServicesSection onBookClick={() => setIsModalOpen(true)} />
-            <ContactLocation />
+            <ServicesSection onBookClick={() => setIsModalOpen(true)} lang={lang} />
+            <ContactLocation lang={lang} />
           </div>
         )}
 
         {activeTab === 'queue' && (
           <div className="pt-6">
-            <LiveQueueTracker onBookClick={() => setIsModalOpen(true)} />
+            <LiveQueueTracker onBookClick={() => setIsModalOpen(true)} lang={lang} />
           </div>
         )}
 
         {activeTab === 'prescriptions' && (
           <div className="pt-6">
-            <PrescriptionViewer />
+            <PrescriptionViewer lang={lang} />
           </div>
         )}
 
         {activeTab === 'admin' && (
           <div className="pt-6">
-            <AdminPanel />
+            <AdminPanel lang={lang} />
           </div>
         )}
       </main>
@@ -91,20 +95,21 @@ export default function Home() {
       <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2">
         <button
           onClick={() => setIsModalOpen(true)}
-          className="px-6 py-3.5 rounded-full bg-[#5D4E8C] hover:bg-[#4E3E7A] text-white font-bold text-xs shadow-xl shadow-[#5D4E8C]/30 flex items-center gap-2 transform hover:scale-105 active:scale-95 transition cursor-pointer"
+          className={`px-6 py-3.5 rounded-full bg-[#5D4E8C] hover:bg-[#4E3E7A] text-white font-bold text-xs shadow-xl shadow-[#5D4E8C]/30 flex items-center gap-2 transform hover:scale-105 active:scale-95 transition cursor-pointer ${lang === 'bn' ? 'font-bengali text-sm' : 'font-english uppercase tracking-wider'}`}
         >
           <span>📅</span>
-          <span>Book Appointment</span>
+          <span>{lang === 'bn' ? 'সিরিয়াল বুকিং' : 'Book Appointment'}</span>
         </button>
       </div>
 
       {/* Footer */}
-      <Footer onBookClick={() => setIsModalOpen(true)} />
+      <Footer onBookClick={() => setIsModalOpen(true)} lang={lang} />
 
       {/* Interactive Booking Modal */}
       <AppointmentBookingModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
+        lang={lang}
       />
 
     </div>

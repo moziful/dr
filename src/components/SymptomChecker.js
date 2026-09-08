@@ -2,8 +2,10 @@
 
 import { useState } from 'react';
 
-export default function SymptomChecker({ onBookClick }) {
-  const categories = [
+export default function SymptomChecker({ onBookClick, lang = 'bn' }) {
+  const isBn = lang === 'bn';
+
+  const categories = isBn ? [
     {
       id: 'cardio',
       name: 'উচ্চ রক্তচাপ ও হৃদরোগ (Cardiovascular)',
@@ -46,12 +48,54 @@ export default function SymptomChecker({ onBookClick }) {
         { name: 'দীর্ঘমেয়াদী পেটের গ্যাস ও বদহজম (GERD / Gastric)', urgency: 'সাধারণ (Routine)', advice: 'খাদ্যাভ্যাস পরিবর্তন, অ্যাসিড সাপ্রেশন ও এইচ-পাইলোরি স্ক্রিনিং।' }
       ]
     }
+  ] : [
+    {
+      id: 'cardio',
+      name: 'Hypertension & Cardiac Care',
+      icon: '🫀',
+      symptoms: [
+        { name: 'Chest tightness, pain or pressure', urgency: 'Urgent', advice: 'Seek prompt clinical evaluation and 12-lead ECG without delay.' },
+        { name: 'High blood pressure readings (>140/90 mmHg)', urgency: 'Moderate', advice: 'Baseline blood pressure profiling and appropriate medication titration needed.' },
+        { name: 'Heart palpitations or rapid pulse', urgency: 'Moderate', advice: 'Serum electrolytes, thyroid panel (TSH), and resting ECG recommended.' },
+        { name: 'Ankle swelling or peripheral edema', urgency: 'Routine', advice: 'Renal function evaluation (Serum Creatinine) and urine analysis.' }
+      ]
+    },
+    {
+      id: 'metabolic',
+      name: 'Diabetes & Metabolic Health',
+      icon: '🩸',
+      symptoms: [
+        { name: 'Excessive thirst & frequent urination (Polyuria)', urgency: 'Urgent', advice: 'Signs of elevated blood glucose; perform immediate Fasting Sugar & HbA1c.' },
+        { name: 'Unexplained weight loss & chronic fatigue', urgency: 'Moderate', advice: 'Screening for glycemic complications and thyroid hormonal disorders.' },
+        { name: 'Burning or numbness in feet/hands (Neuropathy)', urgency: 'Routine', advice: 'Diabetic peripheral neuropathy screening and glycemic control review.' },
+        { name: 'Delayed wound healing or skin infection', urgency: 'Moderate', advice: 'Requires tight glycemic regulation and localized medical wound care.' }
+      ]
+    },
+    {
+      id: 'respiratory',
+      name: 'Respiratory & Cough',
+      icon: '🫁',
+      symptoms: [
+        { name: 'Shortness of breath on minimal exertion', urgency: 'Urgent', advice: 'Chest X-ray, cardiovascular evaluation, and oxygen saturation check needed.' },
+        { name: 'Persistent cough > 3 weeks (dry/productive)', urgency: 'Moderate', advice: 'Investigation for bronchial asthma, allergic bronchitis, or infection.' },
+        { name: 'Nocturnal wheezing & chest tightness', urgency: 'Moderate', advice: 'Proper bronchodilator and anti-inflammatory inhaler regimen review.' }
+      ]
+    },
+    {
+      id: 'fever',
+      name: 'Dengue & Infectious Fevers',
+      icon: '🌡️',
+      symptoms: [
+        { name: 'High fever, retro-orbital pain & rash (Dengue)', urgency: 'Urgent', advice: 'Obtain CBC and Dengue NS1; monitor platelet counts and hematocrit daily.' },
+        { name: 'Severe abdominal pain, persistent vomiting', urgency: 'Urgent', advice: 'Dengue warning signs; immediate oral/IV hydration and clinic consult required.' },
+        { name: 'Chronic dyspepsia, acid reflux & bloating', urgency: 'Routine', advice: 'Dietary adjustments, rational acid suppression, and H. Pylori screening.' }
+      ]
+    }
   ];
 
   const [activeCategory, setActiveCategory] = useState(categories[0].id);
-  const [selectedSymptom, setSelectedSymptom] = useState(categories[0].symptoms[0]);
-
-  const currentCat = categories.find((c) => c.id === activeCategory);
+  const currentCat = categories.find((c) => c.id === activeCategory) || categories[0];
+  const [selectedSymptom, setSelectedSymptom] = useState(currentCat.symptoms[0]);
 
   return (
     <section className="py-14 border-b border-slate-200 bg-slate-50">
@@ -59,10 +103,16 @@ export default function SymptomChecker({ onBookClick }) {
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-teal-700">ক্লিনিক্যাল ট্রায়াজ গাইড</span>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">ইন্টারেক্টিভ লক্ষণ নির্দেশিকা (Symptom Triage)</h2>
-          <p className="text-slate-600 text-sm">
-            আপনার শারীরিক সমস্যার ধরণ বেছে নিন এবং উপযুক্ত চিকিৎসার প্রয়োজনীয়তা মূল্যায়ন করুন।
+          <span className={`text-xs font-bold uppercase tracking-widest text-[#5D4E8C] ${isBn ? 'font-bengali' : 'font-english'}`}>
+            {isBn ? 'ক্লিনিক্যাল ট্রায়াজ গাইড' : 'Clinical Triage Guide'}
+          </span>
+          <h2 className={`text-3xl font-extrabold text-slate-900 tracking-tight ${isBn ? 'font-bengali' : 'font-english uppercase'}`}>
+            {isBn ? 'ইন্টারেক্টিভ লক্ষণ নির্দেশিকা (Symptom Triage)' : 'Interactive Symptom Triage'}
+          </h2>
+          <p className={`text-slate-600 text-sm ${isBn ? 'font-bengali' : 'font-sans'}`}>
+            {isBn
+              ? 'আপনার শারীরিক সমস্যার ধরণ বেছে নিন এবং উপযুক্ত চিকিৎসার প্রয়োজনীয়তা মূল্যায়ন করুন।'
+              : 'Select your symptoms to evaluate urgency levels and receive evidence-based clinical recommendations.'}
           </p>
         </div>
 
@@ -77,9 +127,9 @@ export default function SymptomChecker({ onBookClick }) {
               }}
               className={`px-4 py-2.5 rounded-2xl text-xs font-bold border transition flex items-center gap-2 cursor-pointer ${
                 activeCategory === cat.id
-                  ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
+                  ? 'bg-[#5D4E8C] text-white border-[#5D4E8C] shadow-sm'
                   : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
-              }`}
+              } ${isBn ? 'font-bengali' : 'font-sans'}`}
             >
               <span>{cat.icon}</span>
               <span>{cat.name}</span>
@@ -92,8 +142,8 @@ export default function SymptomChecker({ onBookClick }) {
           
           {/* Symptoms List */}
           <div className="lg:col-span-6 space-y-2.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 px-1">
-              পরিলক্ষিত শারীরিক লক্ষণ নির্বাচন করুন
+            <h3 className={`text-xs font-bold uppercase tracking-wider text-slate-600 px-1 ${isBn ? 'font-bengali' : 'font-sans'}`}>
+              {isBn ? 'পরিলক্ষিত শারীরিক লক্ষণ নির্বাচন করুন' : 'Select Observed Symptom'}
             </h3>
 
             {currentCat.symptoms.map((symptom, idx) => (
@@ -102,18 +152,18 @@ export default function SymptomChecker({ onBookClick }) {
                 onClick={() => setSelectedSymptom(symptom)}
                 className={`w-full p-4 rounded-2xl text-left border transition flex items-center justify-between gap-3 cursor-pointer ${
                   selectedSymptom?.name === symptom.name
-                    ? 'bg-white border-teal-600 shadow-sm ring-1 ring-teal-600'
+                    ? 'bg-white border-[#5D4E8C] shadow-sm ring-1 ring-[#5D4E8C]'
                     : 'bg-white border-slate-200 hover:border-slate-300 text-slate-800'
                 }`}
               >
-                <div className="font-bold text-xs text-slate-900">
+                <div className={`font-bold text-xs text-slate-900 ${isBn ? 'font-bengali' : 'font-sans'}`}>
                   {symptom.name}
                 </div>
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold flex-shrink-0 ${
-                    symptom.urgency.includes('জরুরি')
+                    symptom.urgency.includes('জরুরি') || symptom.urgency.includes('Urgent')
                       ? 'bg-rose-100 text-rose-800 border border-rose-200'
-                      : symptom.urgency.includes('গুরুত্বপূর্ণ')
+                      : symptom.urgency.includes('গুরুত্বপূর্ণ') || symptom.urgency.includes('Moderate')
                       ? 'bg-amber-100 text-amber-800 border border-amber-200'
                       : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                   }`}
@@ -127,39 +177,45 @@ export default function SymptomChecker({ onBookClick }) {
           {/* Clinical Advice Box */}
           <div className="lg:col-span-6 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-teal-700">চিকিৎসক মূল্যায়ন ও সুপারিশ</span>
+              <span className={`text-xs font-bold uppercase tracking-widest text-[#5D4E8C] ${isBn ? 'font-bengali' : 'font-english'}`}>
+                {isBn ? 'চিকিৎসক মূল্যায়ন ও সুপারিশ' : 'Clinical Evaluation & Advice'}
+              </span>
               <span
                 className={`px-2.5 py-1 rounded-full text-xs font-bold ${
-                  selectedSymptom?.urgency.includes('জরুরি')
+                  selectedSymptom?.urgency.includes('জরুরি') || selectedSymptom?.urgency.includes('Urgent')
                     ? 'bg-rose-100 text-rose-800'
-                    : selectedSymptom?.urgency.includes('গুরুত্বপূর্ণ')
+                    : selectedSymptom?.urgency.includes('গুরুত্বপূর্ণ') || selectedSymptom?.urgency.includes('Moderate')
                     ? 'bg-amber-100 text-amber-800'
                     : 'bg-emerald-100 text-emerald-800'
                 }`}
               >
-                {selectedSymptom?.urgency} পরামর্শ
+                {selectedSymptom?.urgency} {isBn ? 'পরামর্শ' : 'Recommendation'}
               </span>
             </div>
 
             <div>
-              <h4 className="text-lg font-bold text-slate-900">{selectedSymptom?.name}</h4>
-              <p className="text-xs text-slate-700 mt-2 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <h4 className={`text-lg font-bold text-slate-900 ${isBn ? 'font-bengali' : 'font-sans'}`}>
+                {selectedSymptom?.name}
+              </h4>
+              <p className={`text-xs text-slate-700 mt-2 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200 ${isBn ? 'font-bengali' : 'font-sans'}`}>
                 {selectedSymptom?.advice}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-900 space-y-1">
-              <span className="font-bold block">💡 চেম্বার পরামর্শ নির্দেশনা:</span>
-              <p className="text-[11px] text-teal-800 leading-relaxed">
-                ডাঃ রাকিব আজাদ গ্রীন রোড চেম্বারে অথবা অনলাইন ভিডিও টেলিমেডিসিনে এই লক্ষণের সুনির্দিষ্ট ডায়াগনস্টিক চিকিৎসা প্রদান করে থাকেন।
+            <div className="p-4 rounded-xl bg-[#5D4E8C]/10 border border-[#5D4E8C]/20 text-xs text-[#2D2150] space-y-1">
+              <span className="font-bold block">💡 {isBn ? 'চেম্বার পরামর্শ নির্দেশনা:' : 'Chamber Consultation Guidance:'}</span>
+              <p className="text-[11px] text-slate-700 leading-relaxed">
+                {isBn
+                  ? 'ডাঃ মোঃ রাকিব আজাদ গ্রীন রোড চেম্বারে এই লক্ষণের সুনির্দিষ্ট ডায়াগনস্টিক চিকিৎসা প্রদান করে থাকেন।'
+                  : 'Dr. Md. Rakib Azad provides tailored diagnostics and targeted therapeutic plans at Green Road Chamber.'}
               </p>
             </div>
 
             <button
               onClick={onBookClick}
-              className="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs shadow-md shadow-teal-600/20 active:scale-98 transition cursor-pointer"
+              className={`w-full py-3.5 rounded-xl bg-[#5D4E8C] hover:bg-[#4D3E79] text-white font-extrabold text-xs shadow-md shadow-[#5D4E8C]/20 active:scale-98 transition cursor-pointer ${isBn ? 'font-bengali' : 'font-sans'}`}
             >
-              এই সমস্যার জন্য সরাসরি সিরিয়াল বুক করুন &rarr;
+              {isBn ? 'এই সমস্যার জন্য সরাসরি সিরিয়াল বুক করুন →' : 'Book Consultation for This Issue →'}
             </button>
           </div>
 

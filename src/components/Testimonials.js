@@ -1,7 +1,9 @@
 'use client';
 
-export default function Testimonials() {
-  const reviews = [
+export default function Testimonials({ lang = 'bn' }) {
+  const isBn = lang === 'bn';
+
+  const reviews = isBn ? [
     {
       name: 'প্রকৌশলী মোঃ মাহফুজুর রহমান',
       condition: 'উচ্চ রক্তচাপ ও ডায়াবেটিস চিকিৎসা',
@@ -12,8 +14,8 @@ export default function Testimonials() {
     },
     {
       name: 'ফারহানা চৌধুরী',
-      condition: 'অনলাইন টেলিমেডিসিন পরামর্শ',
-      comment: 'ঢাকার বাইরে থেকে ভিডিও কলে এতো সুন্দর পরামর্শ পাব ভাবিনি। উনি স্ক্রিনে রিপোর্ট দেখে ড্রয়িং করে রোগ বুঝিয়ে দিয়েছেন এবং তাৎক্ষণিক পিডিএফ প্রেসক্রিপশন পাঠিয়েছেন।',
+      condition: 'ক্রনিক গ্যাস্ট্রিক ও ফ্যাটি লিভার পরামর্শ',
+      comment: 'ধানমন্ডি চেম্বারে ডাক্তার সাহেব অত্যন্ত যত্ন সহকারে স্ক্রিনে রিপোর্ট দেখে রোগ বুঝিয়ে দিয়েছেন এবং নিখুঁত প্রেসক্রিপশন ও জীবনযাত্রার নির্দেশিকা দিয়েছেন।',
       rating: 5,
       date: '১ মাস আগে',
       verified: true
@@ -26,6 +28,31 @@ export default function Testimonials() {
       date: '৩ সপ্তাহ আগে',
       verified: true
     }
+  ] : [
+    {
+      name: 'Engr. Md. Mahfuzur Rahman',
+      condition: 'Hypertension & Diabetes Protocol',
+      comment: 'Dr. Rakib Azad listened patiently to my entire medical history. He rationally streamlined my medications with effective lifestyle guidance. The live queue tracker saved immense waiting time.',
+      rating: 5,
+      date: '2 weeks ago',
+      verified: true
+    },
+    {
+      name: 'Farhana Chowdhury',
+      condition: 'Gastric & Fatty Liver Care',
+      comment: 'At the Dhanmondi chamber, Dr. Azad thoroughly explained my lab reports and prescribed precise medications with clear dietary dos and don’ts.',
+      rating: 5,
+      date: '1 month ago',
+      verified: true
+    },
+    {
+      name: 'Advocate Shamsul Alam',
+      condition: 'Internal Medicine Consultation',
+      comment: 'A truly compassionate and evidence-based physician. The clinic at Green Road provides exceptional service and punctuality. My family trusts him completely.',
+      rating: 5,
+      date: '3 weeks ago',
+      verified: true
+    }
   ];
 
   return (
@@ -33,10 +60,16 @@ export default function Testimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-teal-700">রোগীদের অভিজ্ঞতা ও মতামত</span>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">রোগীদের যাচাইকৃত রিভিউ (Patient Reviews)</h2>
-          <p className="text-slate-600 text-sm">
-            ডাঃ রাকিব আজাদের চিকিৎসা পরামর্শ গ্রহণকারী সম্মানিত রোগীদের প্রত্যক্ষ মতামত।
+          <span className={`text-xs font-bold uppercase tracking-widest text-[#5D4E8C] ${isBn ? 'font-bengali' : 'font-english'}`}>
+            {isBn ? 'রোগীদের অভিজ্ঞতা ও মতামত' : 'Patient Testimonials'}
+          </span>
+          <h2 className={`text-3xl font-extrabold text-slate-900 tracking-tight ${isBn ? 'font-bengali' : 'font-english uppercase'}`}>
+            {isBn ? 'রোগীদের যাচাইকৃত রিভিউ (Patient Reviews)' : 'Verified Patient Experiences'}
+          </h2>
+          <p className={`text-slate-600 text-sm ${isBn ? 'font-bengali' : 'font-sans'}`}>
+            {isBn
+              ? 'ডাঃ রাকিব আজাদের চিকিৎসা পরামর্শ গ্রহণকারী সম্মানিত রোগীদের প্রত্যক্ষ মতামত।'
+              : 'Direct feedback and verified treatment reviews from patients treated by Dr. Rakib Azad.'}
           </p>
         </div>
 
@@ -54,19 +87,19 @@ export default function Testimonials() {
                   <span className="text-[11px] text-slate-500 font-medium">{rev.date}</span>
                 </div>
 
-                <p className="text-xs text-slate-700 leading-relaxed italic">
+                <p className={`text-xs text-slate-700 leading-relaxed italic ${isBn ? 'font-bengali' : 'font-sans'}`}>
                   "{rev.comment}"
                 </p>
               </div>
 
               <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
                 <div>
-                  <h4 className="font-bold text-xs text-slate-900">{rev.name}</h4>
-                  <p className="text-[10px] text-teal-700 font-bold">{rev.condition}</p>
+                  <h4 className={`font-bold text-xs text-slate-900 ${isBn ? 'font-bengali' : 'font-sans'}`}>{rev.name}</h4>
+                  <p className="text-[10px] text-[#5D4E8C] font-bold">{rev.condition}</p>
                 </div>
                 {rev.verified && (
                   <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">
-                    ✓ ভেরিফাইড
+                    {isBn ? '✓ ভেরিফাইড' : '✓ Verified'}
                   </span>
                 )}
               </div>

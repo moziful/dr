@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 import { fetchPrescriptions } from '../services/api';
 
-export default function PrescriptionViewer() {
+export default function PrescriptionViewer({ lang = 'bn' }) {
+  const isBn = lang === 'bn';
   const [prescriptions, setPrescriptions] = useState([]);
   const [selectedRx, setSelectedRx] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -30,24 +31,26 @@ export default function PrescriptionViewer() {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950/60 text-emerald-400 border border-emerald-800/80 mb-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              ডিজিটাল প্রেসক্রিপশন ও স্বাস্থ্য রেকর্ড
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#5D4E8C]/20 text-[#A394D6] border border-[#5D4E8C]/40 mb-2">
+              <span className="w-2 h-2 rounded-full bg-[#A394D6] animate-pulse" />
+              {isBn ? 'ডিজিটাল প্রেসক্রিপশন ও স্বাস্থ্য রেকর্ড' : 'Digital E-Prescriptions & Health Records'}
             </div>
-            <h2 className="text-3xl font-extrabold text-white tracking-tight">
-              ই-প্রেসক্রিপশন ও চিকিৎসা রেকর্ড (E-Prescription)
+            <h2 className={`text-3xl font-extrabold text-white tracking-tight ${isBn ? 'font-bengali' : 'font-sans'}`}>
+              {isBn ? 'ই-প্রেসক্রিপশন ও চিকিৎসা রেকর্ড (E-Prescription)' : 'E-Prescriptions & Medical Records'}
             </h2>
-            <p className="text-slate-400 text-xs sm:text-sm">
-              ডাঃ রাকিব আজাদ কর্তৃক ইস্যুকৃত বিএমডিসি ফরম্যাট অনুযায়ী প্রেসক্রিপশন ও ওষুধ নির্দেশিকা।
+            <p className={`text-slate-400 text-xs sm:text-sm ${isBn ? 'font-bengali' : 'font-sans'}`}>
+              {isBn
+                ? 'ডাঃ মোঃ রাকিব আজাদ কর্তৃক ইস্যুকৃত বিএমডিসি ফরম্যাট অনুযায়ী প্রেসক্রিপশন ও ওষুধ নির্দেশিকা।'
+                : 'BMDC-compliant digital prescriptions and therapeutic advice issued by Dr. Md. Rakib Azad.'}
             </p>
           </div>
 
           {selectedRx && (
             <button
               onClick={handlePrint}
-              className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-200 hover:text-white hover:bg-slate-800 transition flex items-center gap-2 cursor-pointer"
+              className={`px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-200 hover:text-white hover:bg-slate-800 transition flex items-center gap-2 cursor-pointer ${isBn ? 'font-bengali' : 'font-sans'}`}
             >
-              🖨️ প্রিন্ট / পিডিএফ সংরক্ষণ (Print Rx)
+              🖨️ {isBn ? 'প্রিন্ট / পিডিএফ সংরক্ষণ' : 'Print / Download PDF'}
             </button>
           )}
         </div>
