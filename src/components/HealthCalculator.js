@@ -43,7 +43,7 @@ export default function HealthCalculator({ onBookClick, lang = 'bn' }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className={`text-xs font-bold uppercase tracking-widest text-[#5D4E8C] ${isBn ? 'font-bengali' : 'font-english'}`}>
+          <span className={`text-xs font-bold uppercase tracking-widest text-teal-700 ${isBn ? 'font-bengali' : 'font-english'}`}>
             {isBn ? 'প্রিভেন্টিভ স্ক্রিনিং টুল' : 'Preventive Screening Tool'}
           </span>
           <h2 className={`text-3xl font-extrabold text-slate-900 tracking-tight ${isBn ? 'font-bengali' : 'font-english uppercase'}`}>
@@ -67,7 +67,7 @@ export default function HealthCalculator({ onBookClick, lang = 'bn' }) {
                 <span className={`text-slate-700 ${isBn ? 'font-bengali' : 'font-sans'}`}>
                   {isBn ? 'উচ্চতা (Height):' : 'Height:'}
                 </span>
-                <span className="text-[#5D4E8C]">
+                <span className="text-teal-700">
                   {heightCm} {isBn ? 'সেমি' : 'cm'} ({(heightCm / 30.48).toFixed(1)} {isBn ? 'ফুট' : 'ft'})
                 </span>
               </div>
@@ -77,7 +77,7 @@ export default function HealthCalculator({ onBookClick, lang = 'bn' }) {
                 max="210"
                 value={heightCm}
                 onChange={(e) => setHeightCm(Number(e.target.value))}
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#5D4E8C]"
+                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-teal-600"
               />
             </div>
 
@@ -87,7 +87,7 @@ export default function HealthCalculator({ onBookClick, lang = 'bn' }) {
                 <span className={`text-slate-700 ${isBn ? 'font-bengali' : 'font-sans'}`}>
                   {isBn ? 'ওজন (Weight):' : 'Weight:'}
                 </span>
-                <span className="text-[#5D4E8C]">{weightKg} {isBn ? 'কেজি' : 'kg'}</span>
+                <span className="text-teal-700">{weightKg} {isBn ? 'কেজি' : 'kg'}</span>
               </div>
               <input
                 type="range"
@@ -95,7 +95,7 @@ export default function HealthCalculator({ onBookClick, lang = 'bn' }) {
                 max="150"
                 value={weightKg}
                 onChange={(e) => setWeightKg(Number(e.target.value))}
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#5D4E8C]"
+                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-teal-600"
               />
             </div>
 
@@ -105,7 +105,7 @@ export default function HealthCalculator({ onBookClick, lang = 'bn' }) {
                 <span className={`text-slate-700 ${isBn ? 'font-bengali' : 'font-sans'}`}>
                   {isBn ? 'সিস্টোলিক রক্তচাপ (Systolic BP):' : 'Systolic Blood Pressure:'}
                 </span>
-                <span className="text-[#5D4E8C]">{systolic} mmHg</span>
+                <span className="text-teal-700">{systolic} mmHg</span>
               </div>
               <input
                 type="range"
@@ -113,7 +113,7 @@ export default function HealthCalculator({ onBookClick, lang = 'bn' }) {
                 max="190"
                 value={systolic}
                 onChange={(e) => setSystolic(Number(e.target.value))}
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#5D4E8C]"
+                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-teal-600"
               />
             </div>
 
@@ -147,7 +147,7 @@ export default function HealthCalculator({ onBookClick, lang = 'bn' }) {
             </div>
 
             <div className="p-4 rounded-2xl bg-white border border-slate-200 text-xs text-slate-700 space-y-1">
-              <span className={`font-bold text-[#5D4E8C] ${isBn ? 'font-bengali' : 'font-sans'}`}>
+              <span className={`font-bold text-teal-700 ${isBn ? 'font-bengali' : 'font-sans'}`}>
                 {isBn ? 'ডাঃ রাকিব আজাদের পরামর্শ:' : 'Clinical Advice by Dr. Azad:'}
               </span>
               <p className={`text-[11px] leading-relaxed text-slate-600 ${isBn ? 'font-bengali' : 'font-sans'}`}>
@@ -159,7 +159,7 @@ export default function HealthCalculator({ onBookClick, lang = 'bn' }) {
 
             <button
               onClick={onBookClick}
-              className={`w-full py-3 rounded-xl bg-[#5D4E8C] hover:bg-[#4D3E79] text-white font-bold text-xs shadow-md shadow-[#5D4E8C]/20 transition cursor-pointer ${isBn ? 'font-bengali' : 'font-sans'}`}
+              className={`w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-md shadow-teal-600/20 transition cursor-pointer ${isBn ? 'font-bengali' : 'font-sans'}`}
             >
               {isBn ? 'ডাক্তারের সাথে আপনার রিপোর্ট নিয়ে পরামর্শ করুন →' : 'Consult Doctor with Your Metrics →'}
             </button>

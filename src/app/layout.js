@@ -1,26 +1,16 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata = {
-  title: "ডাঃ রাকিব আজাদ | কনসালট্যান্ট ফিজিশিয়ান (মেডিসিন বিশেষজ্ঞ, ঢাকা)",
-  description: "ডাঃ রাকিব আজাদ (MBBS, FCPS Medicine, BMDC Reg: A-78421) — মেডিসিন, ডায়াবেটিস ও উচ্চ রক্তচাপ বিশেষজ্ঞ। ঢাকা গ্রীন রোড চেম্বার সিরিয়াল, লাইভ ওয়েটিং রুম ও ভিডিও টেলিমেডিসিন।",
+  title: "ডাঃ এম এ রাকিব আজাদ | মেডিসিন, ডায়াবেটিস, ভাস্কুলার ও আল্ট্রাসাউন্ড বিশেষজ্ঞ (রাজশাহী)",
+  description: "ডাঃ এম এ রাকিব আজাদ (MBBS ShSMC, CCVD, CCD BIRDEM, DMU & Doppler CMUD) — রাজশাহী লক্ষ্মীপুর চেম্বার সিরিয়াল, লাইভ ওয়েটিং কোয়ে ও অনলাইন অ্যাপয়েন্টমেন্ট।",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="bn"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased bg-slate-50 text-slate-900`}
+      suppressHydrationWarning
+      className="h-full antialiased bg-slate-50 text-slate-900"
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,7 +20,10 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 selection:bg-[#5D4E8C] selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-slate-50 text-slate-900 selection:bg-teal-600 selection:text-white"
+      >
         {children}
       </body>
     </html>

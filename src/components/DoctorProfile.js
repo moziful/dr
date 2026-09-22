@@ -4,31 +4,31 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
   const isBn = lang === 'bn';
 
   const credentials = isBn ? [
-    { title: 'MBBS', institution: 'ঢাকা মেডিকেল কলেজ (Dhaka Medical College - DMC)', year: 'ক্লিনিক্যাল মেডিসিন' },
-    { title: 'FCPS (Medicine)', institution: 'বাংলাদেশ কলেজ অব ফিজিশিয়ান্স অ্যান্ড সার্জনস (BCPS)', year: 'ফেলোশিপ' },
-    { title: 'MACP (USA)', institution: 'আমেরিকান কলেজ অব ফিজিশিয়ান্স (American College of Physicians)', year: 'মেম্বার' },
-    { title: 'CCD (BIRDEM)', institution: 'বারডেম একাডেমি অব ডায়াবেটিস ও এন্ডোক্রাইনোলজি (BIRDEM)', year: 'উচ্চতর প্রশিক্ষণ' }
+    { title: 'MBBS (ShSMC)', institution: 'শহীদ সোহরাওয়ার্দী মেডিকেল কলেজ, ঢাকা (ShSMC, Dhaka)', year: 'ক্লিনিক্যাল মেডিসিন' },
+    { title: 'CCVD', institution: 'সার্টিফিকেট কোর্স ইন ভাস্কুলার / কার্ডিওভাস্কুলার ডিজিজেস', year: 'বিশেষায়িত প্রশিক্ষণ' },
+    { title: 'CCD (BIRDEM)', institution: 'বারডেম ডায়াবেটিস একাডেমি (BIRDEM)', year: 'ডায়াবেটোলজি কোর্স' },
+    { title: 'DMU & Doppler (CMUD)', institution: 'সেন্টার ফর মেডিকেল আল্ট্রাসাউন্ড অ্যান্ড ডপলার (CMUD)', year: 'আল্ট্রাসোনোগ্রাফি ও ডপলার' }
   ] : [
-    { title: 'MBBS', institution: 'Dhaka Medical College (DMC)', year: 'Clinical Medicine' },
-    { title: 'FCPS (Medicine)', institution: 'Bangladesh College of Physicians & Surgeons (BCPS)', year: 'Fellowship' },
-    { title: 'MACP (USA)', institution: 'American College of Physicians (USA)', year: 'Member' },
-    { title: 'CCD (BIRDEM)', institution: 'BIRDEM Academy of Diabetes & Endocrine Disorders', year: 'Specialized Cert.' }
+    { title: 'MBBS (ShSMC)', institution: 'Shaheed Suhrawardy Medical College, Dhaka (ShSMC)', year: 'Clinical Medicine' },
+    { title: 'CCVD', institution: 'Certificate Course in Vascular & Cardiovascular Diseases', year: 'Vascular Care Cert.' },
+    { title: 'CCD (BIRDEM)', institution: 'BIRDEM Academy of Diabetes & Endocrine Disorders', year: 'Diabetology Cert.' },
+    { title: 'DMU & Doppler (CMUD)', institution: 'Center for Medical Ultrasound & Doppler Imaging (CMUD)', year: 'Ultrasonography & Doppler' }
   ];
 
   const focusAreas = isBn ? [
-    'জেনারেল ও ইন্টারনাল মেডিসিন (Internal Medicine)',
-    'উচ্চ রক্তচাপ ও হৃদরোগ ঝুঁকি মূল্যায়ন (Hypertension & Cardiac Care)',
+    'মেডিসিন ও জটিল রোগ মূল্যায়ন (General Internal Medicine)',
     'ডায়াবেটিস নিয়ন্ত্রণ ও জটিলতা প্রতিরোধ (Diabetes & Glycemic Control)',
-    'ডেঙ্গু, টাইফয়েড ও ভাইরাসজনিত জ্বর (Dengue & Infectious Diseases)',
-    'ফ্যাটি লিভার ও পেটের গ্যাস/হজম সমস্যা (Fatty Liver & Gastro Health)',
-    'বয়স্কদের দীর্ঘমেয়াদী শারীরিক রোগ ব্যবস্থাপনা (Geriatric Care)'
+    'রক্তনালী ও হৃদরোগ সংক্রান্ত সেবা (Vascular & Cardiac Risk Assessment)',
+    'মেডিকেল আল্ট্রাসোনোগ্রাফি ও কালার ডপলার স্টাডি (USG & Doppler Imaging)',
+    'ডেঙ্গু, টাইফয়েড ও ভাইরাসজনিত জ্বর (Dengue & Seasonal Infectious Diseases)',
+    'ফ্যাটি লিভার ও পেটের হজম সমস্যা (Fatty Liver & Gastro Health Care)'
   ] : [
     'General Internal Medicine & Diagnostic Workup',
-    'Hypertension & Cardiovascular Risk Assessment',
     'Diabetes Control & Glycemic Complication Prevention',
-    'Dengue, Typhoid & Seasonal Infectious Diseases',
-    'Fatty Liver, Dyspepsia & Gastroenterology Care',
-    'Geriatric & Chronic Multimorbidity Management'
+    'Vascular & Cardiovascular Risk Assessment',
+    'Medical Ultrasonography & Color Doppler Evaluation',
+    'Dengue, Typhoid & Seasonal Infectious Disease Care',
+    'Fatty Liver, Dyspepsia & Gastrointestinal Health'
   ];
 
   return (
@@ -37,11 +37,11 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className={`text-xs font-bold uppercase tracking-widest text-[#5D4E8C] ${isBn ? 'font-bengali' : 'font-english'}`}>
+          <span className={`text-xs font-bold uppercase tracking-widest text-teal-700 ${isBn ? 'font-bengali' : 'font-english'}`}>
             {isBn ? 'অভিজ্ঞ চিকিৎসক প্রোফাইল' : 'Physician Profile & Credentials'}
           </span>
           <h2 className={`text-3xl font-extrabold text-slate-900 tracking-tight ${isBn ? 'font-bengali' : 'font-english uppercase'}`}>
-            {isBn ? 'ডাঃ মোঃ রাকিব আজাদ সম্পর্কে' : 'About Dr. Rakib Azad'}
+            {isBn ? 'ডাঃ এম এ রাকিব আজাদ সম্পর্কে' : 'About Dr. M A Rakib Azad'}
           </h2>
           <p className={`text-slate-600 text-sm ${isBn ? 'font-bengali' : 'font-sans'}`}>
             {isBn
@@ -51,11 +51,11 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
         </div>
 
         {/* Doctor Spotlight Banner */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8">
-          <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border border-slate-200 shadow-md flex-shrink-0 bg-slate-100">
+        <div className="bg-white border border-teal-100 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center gap-8">
+          <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border border-teal-200 shadow-md flex-shrink-0 bg-teal-50">
             <img
               src="/doctor.jpg"
-              alt="Dr. Rakib Azad"
+              alt="Dr. M A Rakib Azad"
               className="w-full h-full object-cover object-top"
             />
           </div>
@@ -64,19 +64,19 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
             <div className="space-y-1">
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
                 <h3 className={`text-2xl sm:text-3xl font-black text-slate-900 ${isBn ? 'font-bengali' : 'font-sans'}`}>
-                  {isBn ? 'ডাঃ মোঃ রাকিব আজাদ' : 'Dr. Md. Rakib Azad'}
+                  {isBn ? 'ডাঃ এম এ রাকিব আজাদ' : 'Dr. M A Rakib Azad'}
                 </h3>
                 <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                  BMDC Reg: A-78421
+                  {isBn ? 'রাজশাহী' : 'Rajshahi'}
                 </span>
               </div>
-              <p className="text-sm font-bold text-[#5D4E8C]">
-                MBBS (DMC), FCPS (Medicine), MACP (USA), CCD (BIRDEM)
+              <p className="text-sm font-bold text-teal-700">
+                MBBS (ShSMC, Dhaka), CCVD, CCD (BIRDEM), DMU & Doppler (USG - CMUD)
               </p>
               <p className={`text-xs text-slate-600 ${isBn ? 'font-bengali' : 'font-sans'}`}>
                 {isBn
-                  ? 'কনসালট্যান্ট — মেডিসিন, ডায়াবেটিস, উচ্চ রক্তচাপ ও থাইরয়েড রোগ বিশেষজ্ঞ'
-                  : 'Consultant Physician — Internal Medicine, Diabetes & Cardio-Metabolic Care'}
+                  ? 'মেডিসিন, ডায়াবেটিস, হরমোন, ভাস্কুলার রোগ ও আল্ট্রাসোনোগ্রাফি বিশেষজ্ঞ'
+                  : 'Physician & Specialist — Medicine, Diabetes, Vascular Care & Ultrasonography'}
               </p>
             </div>
 
@@ -89,7 +89,7 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
               <button
                 onClick={onBookClick}
-                className={`px-5 py-2.5 rounded-xl bg-[#5D4E8C] hover:bg-[#4D3E79] text-white font-bold text-xs shadow-md shadow-[#5D4E8C]/20 transition cursor-pointer ${isBn ? 'font-bengali' : 'font-sans'}`}
+                className={`px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-md shadow-teal-600/20 transition cursor-pointer ${isBn ? 'font-bengali' : 'font-sans'}`}
               >
                 {isBn ? 'পরামর্শের জন্য সিরিয়াল নিন' : 'Book Chamber Serial'}
               </button>
@@ -97,7 +97,7 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
                 href="https://www.facebook.com/drrakibazad"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#5D4E8C] border border-slate-200 font-bold text-xs transition flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-xs transition flex items-center gap-1.5"
               >
                 {isBn ? 'অফিসিয়াল ফেসবুক পেজ →' : 'Official Facebook Page →'}
               </a>
@@ -110,7 +110,7 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
           {/* Credentials Column */}
           <div className="lg:col-span-6 space-y-6">
             <h3 className={`text-lg font-bold text-slate-900 flex items-center gap-2 ${isBn ? 'font-bengali' : 'font-sans'}`}>
-              <span className="w-2 h-2 rounded-full bg-[#5D4E8C]" />
+              <span className="w-2 h-2 rounded-full bg-teal-600" />
               {isBn ? 'মেডিকেল ডিগ্রি ও প্রশিক্ষণ' : 'Degrees & Clinical Qualifications'}
             </h3>
 
@@ -118,11 +118,11 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
               {credentials.map((cred, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:border-[#5D4E8C] transition"
+                  className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:border-teal-500 transition"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-sm text-[#5D4E8C]">{cred.title}</span>
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                    <span className="font-bold text-sm text-teal-700">{cred.title}</span>
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-100">
                       {cred.year}
                     </span>
                   </div>
@@ -145,25 +145,25 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
                   key={idx}
                   className={`p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs text-xs font-semibold text-slate-800 flex items-start gap-2 ${isBn ? 'font-bengali' : 'font-sans'}`}
                 >
-                  <span className="text-[#5D4E8C] font-bold">✦</span>
+                  <span className="text-teal-600 font-bold">✦</span>
                   <span>{area}</span>
                 </div>
               ))}
             </div>
 
             {/* Weekly Timetable */}
-            <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-2xs">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                {isBn ? 'ঢাকা চেম্বার সময়সূচী (Chamber Timetable)' : 'Dhaka Chamber Schedule'}
+            <div className="bg-white border border-teal-100 rounded-2xl p-5 space-y-3 shadow-2xs">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-teal-800">
+                {isBn ? 'রাজশাহী চেম্বার সময়সূচী (Chamber Timetable)' : 'Rajshahi Chamber Schedule'}
               </h4>
               <div className="divide-y divide-slate-100 text-xs">
                 <div className="py-2 flex justify-between">
                   <span className="text-slate-600">{isBn ? 'শনিবার – বুধবার (Sat - Wed)' : 'Saturday – Wednesday'}</span>
-                  <span className="text-[#5D4E8C] font-bold">{isBn ? 'বিকাল ৫:০০ – রাত ৯:০০' : '05:00 PM – 09:00 PM'}</span>
+                  <span className="text-teal-700 font-bold">{isBn ? 'বিকাল ৪:০০ – রাত ৮:০০' : '04:00 PM – 08:00 PM'}</span>
                 </div>
                 <div className="py-2 flex justify-between">
                   <span className="text-slate-600">{isBn ? 'বৃহস্পতিবার (Thursday)' : 'Thursday'}</span>
-                  <span className="text-slate-900 font-semibold">{isBn ? 'বিকাল ৫:০০ – রাত ৮:০০' : '05:00 PM – 08:00 PM'}</span>
+                  <span className="text-slate-900 font-semibold">{isBn ? 'বিকাল ৪:০০ – রাত ৭:০০' : '04:00 PM – 07:00 PM'}</span>
                 </div>
                 <div className="py-2 flex justify-between">
                   <span className="text-slate-600">{isBn ? 'শুক্রবার (Friday)' : 'Friday'}</span>
@@ -171,15 +171,15 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
                 </div>
               </div>
 
-              <div className="pt-2 text-[11px] text-slate-500">
+              <div className="pt-2 text-[11px] font-semibold text-teal-800">
                 {isBn
-                  ? '📍 চেম্বার ৩০৪, ৩য় তলা, গ্রীন লাইফ / গ্রীন রোড কমপেক্স, ধানমন্ডি, ঢাকা।'
-                  : '📍 Suite 304 (3rd Floor), Green Road Diagnostic Complex, Dhanmondi, Dhaka.'}
+                  ? '📍 ঝাউতলা মোড়, লক্ষ্মীপুর (পপুলার ডায়াগনস্টিক সেন্টার সংলগ্ন), রাজশাহী।'
+                  : '📍 Jhaw Tola Mor, Laxmipur (Near Popular Diagnostic Centre), Rajshahi.'}
               </div>
 
               <button
                 onClick={onBookClick}
-                className="w-full mt-2 py-2.5 rounded-xl bg-slate-100 hover:bg-[#5D4E8C] hover:text-white text-[#5D4E8C] text-xs font-bold transition cursor-pointer border border-slate-200"
+                className="w-full mt-2 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-600 hover:text-white text-teal-800 text-xs font-bold transition cursor-pointer border border-teal-200"
               >
                 {isBn ? 'পছন্দের টাইম স্লট নির্বাচন করুন →' : 'Select Time Slot & Book →'}
               </button>
@@ -187,6 +187,64 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
 
           </div>
 
+        </div>
+
+        {/* Visual Gallery / Chamber Environment (Bangladesh Context) */}
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-teal-700">
+                {isBn ? 'চেম্বার ও ক্লিনিক্যাল পরিবেশ' : 'Chamber & Diagnostic Environment'}
+              </span>
+              <h3 className={`text-xl font-black text-slate-900 ${isBn ? 'font-bengali' : 'font-sans'}`}>
+                {isBn ? 'আধুনিক ডায়াগনস্টিক ও চেম্বার গ্যালারি' : 'Modern Consultation & Diagnostic Facilities'}
+              </h3>
+            </div>
+            <span className="text-xs text-slate-500">
+              {isBn ? 'ঝাউতলা মোড়, লক্ষ্মীপুর, রাজশাহী' : 'Laxmipur, Rajshahi'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="relative rounded-2xl overflow-hidden group border border-slate-200 aspect-video sm:aspect-4/3">
+              <img
+                src="/chamber.jpg"
+                alt="Doctor Consultation Chamber"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 text-white">
+                <span className="text-xs font-bold block">{isBn ? 'পরামর্শ কক্ষ ও চেম্বার' : 'Doctor Consultation Room'}</span>
+                <span className="text-[11px] text-teal-200">{isBn ? 'আন্তরিক ও নির্ভেজাল স্বাস্থ্য আলোচনা' : 'Quiet, Patient-friendly setting'}</span>
+              </div>
+            </div>
+
+            <div className="relative rounded-2xl overflow-hidden group border border-slate-200 aspect-video sm:aspect-4/3">
+              <img
+                src="/usg_scan.jpg"
+                alt="Ultrasound & Doppler Examination"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 text-white">
+                <span className="text-xs font-bold block">{isBn ? 'ইউএসজি ও কালার ডপলার (CMUD)' : 'Ultrasound & Doppler Imaging'}</span>
+                <span className="text-[11px] text-teal-200">{isBn ? 'ডিজিটাল হাই-রেজোলিউশন ডায়াগনস্টিকস' : 'Precision Diagnostic Imaging'}</span>
+              </div>
+            </div>
+
+            <div className="relative rounded-2xl overflow-hidden group border border-slate-200 aspect-video sm:aspect-4/3">
+              <img
+                src="/diabetes_care.jpg"
+                alt="Diabetes Counseling & Glycemic Control"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 text-white">
+                <span className="text-xs font-bold block">{isBn ? 'ডায়াবেটিস ও ডায়েট কাউন্সেলিং' : 'Diabetes & Diet Care'}</span>
+                <span className="text-[11px] text-teal-200">{isBn ? 'বারডেম নির্দেশিত প্রটোকল সেবা' : 'BIRDEM Glycemic Management'}</span>
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>

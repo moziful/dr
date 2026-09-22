@@ -31,8 +31,8 @@ export default function PrescriptionViewer({ lang = 'bn' }) {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#5D4E8C]/20 text-[#A394D6] border border-[#5D4E8C]/40 mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#A394D6] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-950/80 text-teal-300 border border-teal-800/60 mb-2">
+              <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
               {isBn ? 'ডিজিটাল প্রেসক্রিপশন ও স্বাস্থ্য রেকর্ড' : 'Digital E-Prescriptions & Health Records'}
             </div>
             <h2 className={`text-3xl font-extrabold text-white tracking-tight ${isBn ? 'font-bengali' : 'font-sans'}`}>
@@ -40,8 +40,8 @@ export default function PrescriptionViewer({ lang = 'bn' }) {
             </h2>
             <p className={`text-slate-400 text-xs sm:text-sm ${isBn ? 'font-bengali' : 'font-sans'}`}>
               {isBn
-                ? 'ডাঃ মোঃ রাকিব আজাদ কর্তৃক ইস্যুকৃত বিএমডিসি ফরম্যাট অনুযায়ী প্রেসক্রিপশন ও ওষুধ নির্দেশিকা।'
-                : 'BMDC-compliant digital prescriptions and therapeutic advice issued by Dr. Md. Rakib Azad.'}
+                ? 'ডাঃ এম এ রাকিব আজাদ কর্তৃক ইস্যুকৃত বিএমডিসি ফরম্যাট অনুযায়ী প্রেসক্রিপশন ও ওষুধ নির্দেশিকা।'
+                : 'BMDC-compliant digital prescriptions and therapeutic advice issued by Dr. M A Rakib Azad.'}
             </p>
           </div>
 

@@ -60,7 +60,7 @@ export default function Testimonials({ lang = 'bn' }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className={`text-xs font-bold uppercase tracking-widest text-[#5D4E8C] ${isBn ? 'font-bengali' : 'font-english'}`}>
+          <span className={`text-xs font-bold uppercase tracking-widest text-teal-700 ${isBn ? 'font-bengali' : 'font-english'}`}>
             {isBn ? 'রোগীদের অভিজ্ঞতা ও মতামত' : 'Patient Testimonials'}
           </span>
           <h2 className={`text-3xl font-extrabold text-slate-900 tracking-tight ${isBn ? 'font-bengali' : 'font-english uppercase'}`}>
@@ -95,7 +95,7 @@ export default function Testimonials({ lang = 'bn' }) {
               <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
                 <div>
                   <h4 className={`font-bold text-xs text-slate-900 ${isBn ? 'font-bengali' : 'font-sans'}`}>{rev.name}</h4>
-                  <p className="text-[10px] text-[#5D4E8C] font-bold">{rev.condition}</p>
+                  <p className="text-[10px] text-teal-700 font-bold">{rev.condition}</p>
                 </div>
                 {rev.verified && (
                   <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold border border-emerald-200">

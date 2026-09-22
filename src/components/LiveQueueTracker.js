@@ -36,17 +36,17 @@ export default function LiveQueueTracker({ onBookClick, lang = 'bn' }) {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#5D4E8C]/10 text-[#5D4E8C] mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#5D4E8C] animate-pulse" />
-              {isBn ? 'ঢাকা চেম্বার ও ESP32 ডিজিটাল ডিসপ্লে লাইভ ব্রডকাস্ট' : 'Dhaka Chamber & ESP32 Digital Display Live Broadcast'}
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200/60 mb-2">
+              <span className="w-2 h-2 rounded-full bg-teal-600 animate-pulse" />
+              {isBn ? 'রাজশাহী চেম্বার ও ESP32 ডিজিটাল ডিসপ্লে লাইভ ব্রডকাস্ট' : 'Rajshahi Chamber & ESP32 Digital Display Live Broadcast'}
             </div>
             <h2 className={`text-3xl font-extrabold text-slate-900 tracking-tight ${isBn ? 'font-bengali' : 'font-english uppercase'}`}>
               {isBn ? 'স্মার্ট ওয়েটিং রুম লাইভ সিরিয়াল (Live Queue)' : 'Smart Waiting Room Live Queue Tracker'}
             </h2>
             <p className={`text-slate-600 text-xs sm:text-sm ${isBn ? 'font-bengali' : 'font-sans'}`}>
               {isBn
-                ? 'গ্রীন রোড চেম্বারের ওয়েটিং রুম এলইডি স্ক্রিনের সাথে সরাসরি সিনক্রোনাইজড।'
-                : 'Directly synchronized with the Green Road chamber physical LED queue board.'}
+                ? 'রাজশাহী লক্ষ্মীপুর মোড় চেম্বারের ওয়েটিং রুম এলইডি স্ক্রিনের সাথে সরাসরি সিনক্রোনাইজড।'
+                : 'Directly synchronized with the Rajshahi Laxmipur chamber physical LED queue board.'}
             </p>
           </div>
 
@@ -59,7 +59,7 @@ export default function LiveQueueTracker({ onBookClick, lang = 'bn' }) {
             </button>
             <button
               onClick={onBookClick}
-              className={`px-4 py-2 rounded-xl bg-[#5D4E8C] hover:bg-[#4D3E79] text-white font-bold text-xs shadow-md shadow-[#5D4E8C]/20 transition cursor-pointer ${isBn ? 'font-bengali' : 'font-sans'}`}
+              className={`px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-md shadow-teal-600/20 transition cursor-pointer ${isBn ? 'font-bengali' : 'font-sans'}`}
             >
               {isBn ? 'আজকের সিরিয়াল নিন' : 'Get Serial Token'}
             </button>
@@ -75,7 +75,7 @@ export default function LiveQueueTracker({ onBookClick, lang = 'bn' }) {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-widest text-slate-500">
-                  {queue?.clinicRoom || 'Chamber 304, Green Road, Dhanmondi, Dhaka'}
+                  {queue?.clinicRoom || 'Jhawtola More, Laxmipur, Rajshahi'}
                 </span>
                 <span suppressHydrationWarning className="text-[11px] font-bold text-slate-500">
                   {syncTime ? `Sync: ${syncTime}` : 'Syncing...'}
@@ -83,7 +83,7 @@ export default function LiveQueueTracker({ onBookClick, lang = 'bn' }) {
               </div>
 
               <div>
-                <p className={`text-xs text-[#5D4E8C] font-bold uppercase tracking-wider ${isBn ? 'font-bengali' : 'font-english'}`}>
+                <p className={`text-xs text-teal-700 font-bold uppercase tracking-wider ${isBn ? 'font-bengali' : 'font-english'}`}>
                   {isBn ? 'বর্তমানে ডাক্তার দেখছেন' : 'Now Serving Patient'}
                 </p>
                 <div className="text-6xl sm:text-7xl font-black text-slate-900 tracking-tight mt-1 flex items-baseline gap-4">
@@ -93,7 +93,7 @@ export default function LiveQueueTracker({ onBookClick, lang = 'bn' }) {
                     </span>
                   ) : queue?.servingToken > 0 ? (
                     <>
-                      <span className="text-[#5D4E8C]">
+                      <span className="text-teal-700">
                         {isBn ? `টোকেন #${queue.servingToken}` : `Token #${queue.servingToken}`}
                       </span>
                       <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
@@ -129,7 +129,7 @@ export default function LiveQueueTracker({ onBookClick, lang = 'bn' }) {
                 <span className={`text-xs text-slate-500 font-bold block ${isBn ? 'font-bengali' : 'font-sans'}`}>
                   {isBn ? 'আনুমানিক অপেক্ষার সময়' : 'Est. Wait Time'}
                 </span>
-                <span className="text-2xl font-black text-[#5D4E8C] mt-1 block">
+                <span className="text-2xl font-black text-teal-700 mt-1 block">
                   ~{queue?.estimatedWaitMinutes ?? 0} {isBn ? 'মিনিট' : 'mins'}
                 </span>
               </div>
@@ -142,7 +142,7 @@ export default function LiveQueueTracker({ onBookClick, lang = 'bn' }) {
             <div>
               <div className="flex items-center justify-between mb-4">
                 <h3 className={`text-sm font-bold text-slate-900 flex items-center gap-2 ${isBn ? 'font-bengali' : 'font-sans'}`}>
-                  <span className="w-2 h-2 rounded-full bg-[#5D4E8C]" />
+                  <span className="w-2 h-2 rounded-full bg-teal-600" />
                   {isBn ? 'পরবর্তী অপেক্ষমান সিরিয়াল তালিকা' : 'Upcoming Queue Standby'}
                 </h3>
                 <span className="text-[11px] text-slate-500 font-bold">
@@ -162,7 +162,7 @@ export default function LiveQueueTracker({ onBookClick, lang = 'bn' }) {
                       className="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 flex items-center justify-between text-xs transition"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-lg bg-[#5D4E8C]/10 text-[#5D4E8C] font-black flex items-center justify-center text-xs">
+                        <span className="w-8 h-8 rounded-lg bg-teal-50 text-teal-800 border border-teal-100 font-black flex items-center justify-center text-xs">
                           #{item.tokenNumber}
                         </span>
                         <div>
@@ -180,8 +180,8 @@ export default function LiveQueueTracker({ onBookClick, lang = 'bn' }) {
             </div>
 
             {/* IoT Device Integration Notice */}
-            <div className="p-3.5 rounded-2xl bg-[#5D4E8C]/10 border border-[#5D4E8C]/20 text-[11px] text-[#2D2150] space-y-1">
-              <div className="flex items-center gap-1.5 font-bold">
+            <div className="p-3.5 rounded-2xl bg-teal-50 border border-teal-200/80 text-[11px] text-slate-900 space-y-1">
+              <div className="flex items-center gap-1.5 font-bold text-teal-800">
                 <span>📡</span>
                 <span>{isBn ? 'ESP32 হার্ডওয়্যার ডিসপ্লে সিঙ্ক' : 'ESP32 Hardware Display Synced'}</span>
               </div>

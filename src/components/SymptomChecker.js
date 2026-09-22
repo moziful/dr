@@ -103,7 +103,7 @@ export default function SymptomChecker({ onBookClick, lang = 'bn' }) {
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className={`text-xs font-bold uppercase tracking-widest text-[#5D4E8C] ${isBn ? 'font-bengali' : 'font-english'}`}>
+          <span className={`text-xs font-bold uppercase tracking-widest text-teal-700 ${isBn ? 'font-bengali' : 'font-english'}`}>
             {isBn ? 'ক্লিনিক্যাল ট্রায়াজ গাইড' : 'Clinical Triage Guide'}
           </span>
           <h2 className={`text-3xl font-extrabold text-slate-900 tracking-tight ${isBn ? 'font-bengali' : 'font-english uppercase'}`}>
@@ -127,8 +127,8 @@ export default function SymptomChecker({ onBookClick, lang = 'bn' }) {
               }}
               className={`px-4 py-2.5 rounded-2xl text-xs font-bold border transition flex items-center gap-2 cursor-pointer ${
                 activeCategory === cat.id
-                  ? 'bg-[#5D4E8C] text-white border-[#5D4E8C] shadow-sm'
-                  : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+                  ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
+                  : 'bg-white border-slate-200 text-slate-700 hover:border-teal-300'
               } ${isBn ? 'font-bengali' : 'font-sans'}`}
             >
               <span>{cat.icon}</span>
@@ -152,7 +152,7 @@ export default function SymptomChecker({ onBookClick, lang = 'bn' }) {
                 onClick={() => setSelectedSymptom(symptom)}
                 className={`w-full p-4 rounded-2xl text-left border transition flex items-center justify-between gap-3 cursor-pointer ${
                   selectedSymptom?.name === symptom.name
-                    ? 'bg-white border-[#5D4E8C] shadow-sm ring-1 ring-[#5D4E8C]'
+                    ? 'bg-white border-teal-600 shadow-sm ring-1 ring-teal-600'
                     : 'bg-white border-slate-200 hover:border-slate-300 text-slate-800'
                 }`}
               >
@@ -177,7 +177,7 @@ export default function SymptomChecker({ onBookClick, lang = 'bn' }) {
           {/* Clinical Advice Box */}
           <div className="lg:col-span-6 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-5 shadow-sm">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <span className={`text-xs font-bold uppercase tracking-widest text-[#5D4E8C] ${isBn ? 'font-bengali' : 'font-english'}`}>
+              <span className={`text-xs font-bold uppercase tracking-widest text-teal-700 ${isBn ? 'font-bengali' : 'font-english'}`}>
                 {isBn ? 'চিকিৎসক মূল্যায়ন ও সুপারিশ' : 'Clinical Evaluation & Advice'}
               </span>
               <span
@@ -202,18 +202,18 @@ export default function SymptomChecker({ onBookClick, lang = 'bn' }) {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#5D4E8C]/10 border border-[#5D4E8C]/20 text-xs text-[#2D2150] space-y-1">
-              <span className="font-bold block">💡 {isBn ? 'চেম্বার পরামর্শ নির্দেশনা:' : 'Chamber Consultation Guidance:'}</span>
+            <div className="p-4 rounded-xl bg-teal-50 border border-teal-200/80 text-xs text-slate-900 space-y-1">
+              <span className="font-bold block text-teal-800">💡 {isBn ? 'চেম্বার পরামর্শ নির্দেশনা:' : 'Chamber Consultation Guidance:'}</span>
               <p className="text-[11px] text-slate-700 leading-relaxed">
                 {isBn
-                  ? 'ডাঃ মোঃ রাকিব আজাদ গ্রীন রোড চেম্বারে এই লক্ষণের সুনির্দিষ্ট ডায়াগনস্টিক চিকিৎসা প্রদান করে থাকেন।'
-                  : 'Dr. Md. Rakib Azad provides tailored diagnostics and targeted therapeutic plans at Green Road Chamber.'}
+                  ? 'ডাঃ এম এ রাকিব আজাদ রাজশাহী লক্ষ্মীপুর চেম্বারে এই লক্ষণের সুনির্দিষ্ট ডায়াগনস্টিক চিকিৎসা প্রদান করে থাকেন।'
+                  : 'Dr. M A Rakib Azad provides tailored diagnostics and targeted therapeutic plans at Rajshahi Laxmipur Chamber.'}
               </p>
             </div>
 
             <button
               onClick={onBookClick}
-              className={`w-full py-3.5 rounded-xl bg-[#5D4E8C] hover:bg-[#4D3E79] text-white font-extrabold text-xs shadow-md shadow-[#5D4E8C]/20 active:scale-98 transition cursor-pointer ${isBn ? 'font-bengali' : 'font-sans'}`}
+              className={`w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs shadow-md shadow-teal-600/20 active:scale-98 transition cursor-pointer ${isBn ? 'font-bengali' : 'font-sans'}`}
             >
               {isBn ? 'এই সমস্যার জন্য সরাসরি সিরিয়াল বুক করুন →' : 'Book Consultation for This Issue →'}
             </button>

@@ -107,7 +107,7 @@ export default function TelemedicineRoom() {
             </div>
             <h3 className="text-xl font-bold text-white">Telemedicine Consultation Chamber</h3>
             <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
-              Dr. Rakib Azad uses high-definition WebRTC video with peer-to-peer encryption for remote patient consultations, lab reviews, and follow-ups.
+              Dr. M A Rakib Azad uses high-definition WebRTC video with peer-to-peer encryption for remote patient consultations, lab reviews, and follow-ups.
             </p>
             <div className="pt-2">
               <button
@@ -128,13 +128,13 @@ export default function TelemedicineRoom() {
               <div className="relative aspect-video rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-xl flex items-center justify-center group">
                 <img
                   src="/doctor.jpg"
-                  alt="Dr. Rakib Azad"
+                  alt="Dr. M A Rakib Azad"
                   className="w-full h-full object-cover object-top filter brightness-95"
                 />
 
                 <div className="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-lg text-[10px] font-semibold text-emerald-400 border border-slate-800 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Dr. Rakib Azad (Host)
+                  Dr. M A Rakib Azad (Host)
                 </div>
 
                 <div className="absolute bottom-3 left-3 bg-slate-950/80 px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-200 border border-slate-800">

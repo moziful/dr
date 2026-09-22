@@ -1,89 +1,125 @@
 'use client';
 
+import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
 export default function Navbar({ onBookClick, activeTab, setActiveTab, lang = 'bn', setLang }) {
+  const pathname = usePathname();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const isActive = (tab, path) => {
+    if (activeTab) return activeTab === tab;
+    if (path === '/') return pathname === '/';
+    return pathname.startsWith(path);
+  };
+
+  const handleClick = (tab, path, e) => {
+    setIsMobileMenuOpen(false);
+    if (setActiveTab) {
+      e.preventDefault();
+      setActiveTab(tab);
+    }
+  };
+
   return (
-    <header className="w-full bg-[#FFF7F2]/90 backdrop-blur-md border-b border-rose-100/60 sticky top-0 z-40 font-bengali">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <header className="w-full bg-white/95 backdrop-blur-md border-b border-teal-100 sticky top-0 z-50 font-bengali shadow-xs">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
         
-        {/* Logo / Brand (Docta inspired) */}
-        <button
-          onClick={() => setActiveTab('overview')}
-          className="flex items-center gap-3 text-left group cursor-pointer"
+        {/* Logo / Brand (Medical Doctor style) */}
+        <Link
+          href="/"
+          onClick={(e) => handleClick('overview', '/', e)}
+          className="flex items-center gap-2 sm:gap-3 text-left group cursor-pointer min-w-0 shrink"
         >
-          <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-200 via-rose-300 to-indigo-300 flex items-center justify-center p-0.5 shadow-sm">
-            <div className="w-full h-full bg-white/90 rounded-full flex flex-col items-center justify-center">
-              <span className="font-black text-xs text-[#2D2150] font-english tracking-normal leading-none">DOCTA</span>
-              <span className="text-[7px] text-[#5D4E8C] font-bold uppercase tracking-widest leading-none mt-0.5 font-english">AZAD</span>
+          <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-tr from-teal-500 via-sky-500 to-emerald-400 flex items-center justify-center p-0.5 shadow-sm shrink-0">
+            <div className="w-full h-full bg-white rounded-full flex flex-col items-center justify-center">
+              <span className="font-black text-[9px] sm:text-xs text-teal-800 font-english tracking-normal leading-none">DOCTOR</span>
+              <span className="text-[5px] sm:text-[7px] text-teal-600 font-bold uppercase tracking-widest leading-none mt-0.5 font-english">AZAD</span>
             </div>
           </div>
-          <div>
-            <span className="font-extrabold text-lg text-[#2D2150] tracking-tight block group-hover:text-[#5D4E8C] transition">
-              {lang === 'bn' ? 'ডাঃ মোঃ রাকিব আজাদ' : 'Dr. Rakib Azad'}
+          <div className="min-w-0">
+            <span className="font-extrabold text-sm sm:text-base lg:text-lg text-slate-900 tracking-tight block group-hover:text-teal-600 transition truncate">
+              {lang === 'bn' ? 'ডাঃ এম এ রাকিব আজাদ' : 'Dr. M A Rakib Azad'}
             </span>
-            <span className="text-[11px] text-slate-500 font-semibold block -mt-0.5">
-              {lang === 'bn' ? 'এমবিবিএস (ডিএমসি), এফসিপিএস (মেডিসিন) · বিএমডিসি A-78421' : 'MBBS (DMC), FCPS (Medicine) · BMDC A-78421'}
+            <span className="text-[9px] sm:text-[11px] text-teal-700 font-medium block -mt-0.5 truncate max-w-[150px] xs:max-w-[210px] sm:max-w-xs md:max-w-none">
+              {lang === 'bn' ? 'এমবিবিএস (এসএইচএসএমসি), সিসিভিডি, সিসিডি, ডিএমইউ' : 'MBBS (ShSMC), CCVD, CCD (BIRDEM), DMU'}
             </span>
           </div>
-        </button>
+        </Link>
 
-        {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-bold text-[#3D3160]">
-          <button
-            onClick={() => setActiveTab('overview')}
+        {/* Desktop Navigation Links */}
+        <nav className="hidden lg:flex items-center gap-5 text-xs sm:text-sm font-bold text-slate-700">
+          <Link
+            href="/"
+            onClick={(e) => handleClick('overview', '/', e)}
             className={`transition cursor-pointer ${
-              activeTab === 'overview' ? 'text-[#5D4E8C] font-extrabold' : 'hover:text-[#5D4E8C]'
+              isActive('overview', '/') ? 'text-teal-600 font-extrabold border-b-2 border-teal-600 pb-0.5' : 'hover:text-teal-600'
             }`}
           >
-            {lang === 'bn' ? 'হোম (Home)' : 'Home'}
-          </button>
-          <button
-            onClick={() => setActiveTab('services')}
+            {lang === 'bn' ? 'হোম' : 'Home'}
+          </Link>
+          <Link
+            href="/about"
+            onClick={(e) => handleClick('about', '/about', e)}
             className={`transition cursor-pointer ${
-              activeTab === 'services' ? 'text-[#5D4E8C] font-extrabold' : 'hover:text-[#5D4E8C]'
+              isActive('about', '/about') ? 'text-teal-600 font-extrabold border-b-2 border-teal-600 pb-0.5' : 'hover:text-teal-600'
+            }`}
+          >
+            {lang === 'bn' ? 'প্রোফাইল' : 'About'}
+          </Link>
+          <Link
+            href="/services"
+            onClick={(e) => handleClick('services', '/services', e)}
+            className={`transition cursor-pointer ${
+              isActive('services', '/services') ? 'text-teal-600 font-extrabold border-b-2 border-teal-600 pb-0.5' : 'hover:text-teal-600'
             }`}
           >
             {lang === 'bn' ? 'সেবা সমূহ' : 'Services'}
-          </button>
-          <button
-            onClick={() => setActiveTab('triage')}
+          </Link>
+          <Link
+            href="/queue"
+            onClick={(e) => handleClick('queue', '/queue', e)}
             className={`transition cursor-pointer ${
-              activeTab === 'triage' ? 'text-[#5D4E8C] font-extrabold' : 'hover:text-[#5D4E8C]'
-            }`}
-          >
-            {lang === 'bn' ? 'রোগের লক্ষণ যাচাই' : 'Symptom Checker'}
-          </button>
-          <button
-            onClick={() => setActiveTab('queue')}
-            className={`transition cursor-pointer ${
-              activeTab === 'queue' ? 'text-[#5D4E8C] font-extrabold' : 'hover:text-[#5D4E8C]'
+              isActive('queue', '/queue') ? 'text-teal-600 font-extrabold border-b-2 border-teal-600 pb-0.5' : 'hover:text-teal-600'
             }`}
           >
             {lang === 'bn' ? 'লাইভ সিরিয়াল' : 'Live Queue'}
-          </button>
-          <button
-            onClick={() => setActiveTab('prescriptions')}
+          </Link>
+          <Link
+            href="/calculator"
+            onClick={(e) => handleClick('calculator', '/calculator', e)}
             className={`transition cursor-pointer ${
-              activeTab === 'prescriptions' ? 'text-[#5D4E8C] font-extrabold' : 'hover:text-[#5D4E8C]'
+              isActive('calculator', '/calculator') ? 'text-teal-600 font-extrabold border-b-2 border-teal-600 pb-0.5' : 'hover:text-teal-600'
             }`}
           >
-            {lang === 'bn' ? 'প্রেসক্রিপশন' : 'Prescriptions'}
-          </button>
+            {lang === 'bn' ? 'ক্যালকুলেটর' : 'Calculator'}
+          </Link>
+          <Link
+            href="/contact"
+            onClick={(e) => handleClick('contact', '/contact', e)}
+            className={`transition cursor-pointer ${
+              isActive('contact', '/contact') ? 'text-teal-600 font-extrabold border-b-2 border-teal-600 pb-0.5' : 'hover:text-teal-600'
+            }`}
+          >
+            {lang === 'bn' ? 'যোগাযোগ' : 'Contact'}
+          </Link>
         </nav>
 
-        {/* Right Section: Language Toggle & Book Serial */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        {/* Right Section: Language Toggle, Book Serial & Mobile Menu Button */}
+        <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
           
           {/* Language Switch Icon Button */}
           {setLang && (
             <button
               onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
               title={lang === 'bn' ? 'Switch to English' : 'বাংলা ভাষায় দেখুন'}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-full border border-slate-200/90 bg-white/90 hover:bg-slate-50 text-slate-700 hover:text-[#5D4E8C] transition shadow-xs group cursor-pointer"
+              className="flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-2 rounded-full border border-teal-200/80 bg-teal-50/50 hover:bg-teal-100/60 text-slate-700 hover:text-teal-800 transition shadow-xs group cursor-pointer"
               aria-label="Toggle Language"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="w-4 h-4 text-[#5D4E8C] group-hover:scale-110 transition-transform duration-200"
+                className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-teal-600 group-hover:scale-110 transition-transform duration-200"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -105,7 +141,7 @@ export default function Navbar({ onBookClick, activeTab, setActiveTab, lang = 'b
                   d="M11.5 3a17 17 0 000 18M12.5 3a17 17 0 010 18"
                 />
               </svg>
-              <span className="text-xs font-bold text-[#2D2150] tracking-wide">
+              <span className="text-[11px] sm:text-xs font-bold text-slate-800 tracking-wide">
                 {lang === 'bn' ? 'EN' : 'বাং'}
               </span>
             </button>
@@ -115,20 +151,134 @@ export default function Navbar({ onBookClick, activeTab, setActiveTab, lang = 'b
             <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
               {lang === 'bn' ? 'জরুরি কল' : 'Call Now'}
             </span>
-            <a href="tel:16263" className="text-xs font-bold text-[#2D2150] hover:text-[#5D4E8C]">
+            <a href="tel:16263" className="text-xs font-bold text-teal-800 hover:text-teal-600">
               16263 / (017) 000-0000
             </a>
           </div>
 
           <button
             onClick={onBookClick}
-            className="px-5 sm:px-6 py-2 rounded-full border border-slate-300 text-xs font-bold text-[#2D2150] bg-white hover:bg-[#5D4E8C] hover:text-white hover:border-[#5D4E8C] transition shadow-xs cursor-pointer"
+            className="hidden sm:block px-4 sm:px-6 py-2 rounded-full border border-teal-600 text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 transition shadow-sm shadow-teal-600/20 cursor-pointer"
           >
             {lang === 'bn' ? 'সিরিয়াল নিন' : 'Book Serial'}
           </button>
+
+          {/* Mobile Hamburger Menu Toggle Button */}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="lg:hidden p-1.5 sm:p-2 rounded-xl border border-teal-200 bg-teal-50/60 text-teal-800 hover:bg-teal-100 transition cursor-pointer"
+            aria-label="Toggle Mobile Menu"
+          >
+            <svg
+              className="w-5 h-5 sm:w-6 sm:h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              {isMobileMenuOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
+            </svg>
+          </button>
+
         </div>
 
       </div>
+
+      {/* Mobile Animated Dropdown Drawer */}
+      {isMobileMenuOpen && (
+        <div className="lg:hidden bg-white border-b border-teal-100 px-4 pt-3 pb-6 space-y-3 shadow-xl animate-in slide-in-from-top duration-200">
+          <nav className="flex flex-col space-y-1.5">
+            <Link
+              href="/"
+              onClick={(e) => handleClick('overview', '/', e)}
+              className={`px-4 py-2.5 rounded-xl font-bold text-sm transition ${
+                isActive('overview', '/') ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {lang === 'bn' ? '🏠 হোম (Home)' : '🏠 Home'}
+            </Link>
+            <Link
+              href="/about"
+              onClick={(e) => handleClick('about', '/about', e)}
+              className={`px-4 py-2.5 rounded-xl font-bold text-sm transition ${
+                isActive('about', '/about') ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {lang === 'bn' ? '🩺 ডাক্তার প্রোফাইল (About)' : '🩺 Doctor Profile'}
+            </Link>
+            <Link
+              href="/services"
+              onClick={(e) => handleClick('services', '/services', e)}
+              className={`px-4 py-2.5 rounded-xl font-bold text-sm transition ${
+                isActive('services', '/services') ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {lang === 'bn' ? '🔬 সেবা সমূহ ও ফিস (Services)' : '🔬 Services & Fees'}
+            </Link>
+            <Link
+              href="/queue"
+              onClick={(e) => handleClick('queue', '/queue', e)}
+              className={`px-4 py-2.5 rounded-xl font-bold text-sm transition ${
+                isActive('queue', '/queue') ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {lang === 'bn' ? '📡 লাইভ সিরিয়াল (Live Queue)' : '📡 Live Serial Queue'}
+            </Link>
+            <Link
+              href="/calculator"
+              onClick={(e) => handleClick('calculator', '/calculator', e)}
+              className={`px-4 py-2.5 rounded-xl font-bold text-sm transition ${
+                isActive('calculator', '/calculator') ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {lang === 'bn' ? '🧮 স্বাস্থ্য ক্যালকুলেটর (Calculator)' : '🧮 Health Calculator'}
+            </Link>
+            <Link
+              href="/contact"
+              onClick={(e) => handleClick('contact', '/contact', e)}
+              className={`px-4 py-2.5 rounded-xl font-bold text-sm transition ${
+                isActive('contact', '/contact') ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {lang === 'bn' ? '📍 যোগাযোগ ও চেম্বার (Contact)' : '📍 Contact & Chamber'}
+            </Link>
+          </nav>
+
+          <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
+            <button
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onBookClick();
+              }}
+              className="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm shadow-md transition cursor-pointer text-center"
+            >
+              📅 {lang === 'bn' ? 'অনলাইন সিরিয়াল বুকিং করুন' : 'Book Appointment Serial'}
+            </button>
+
+            <a
+              href="tel:16263"
+              className="w-full py-2.5 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs text-center block"
+            >
+              📞 {lang === 'bn' ? 'জরুরি কল: ১৬২৬৩' : 'Emergency Call: 16263'}
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
+
+
