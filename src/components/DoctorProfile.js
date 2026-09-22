@@ -208,21 +208,21 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="relative rounded-2xl overflow-hidden group border border-slate-200 aspect-video sm:aspect-4/3">
               <img
-                src="/chamber.jpg"
-                alt="Doctor Consultation Chamber"
+                src="/rakib_consult.jpg"
+                alt="Dr. Rakib Azad Chamber Consultation"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
               <div className="absolute bottom-3 left-3 right-3 text-white">
-                <span className="text-xs font-bold block">{isBn ? 'পরামর্শ কক্ষ ও চেম্বার' : 'Doctor Consultation Room'}</span>
-                <span className="text-[11px] text-teal-200">{isBn ? 'আন্তরিক ও নির্ভেজাল স্বাস্থ্য আলোচনা' : 'Quiet, Patient-friendly setting'}</span>
+                <span className="text-xs font-bold block">{isBn ? 'পরামর্শ ও রোগ নির্ণয়' : 'Clinical Consultation'}</span>
+                <span className="text-[11px] text-teal-200">{isBn ? 'আন্তরিক ও নির্ভেজাল চিকিৎসা পরামর্শ' : 'Evidence-based patient care'}</span>
               </div>
             </div>
 
             <div className="relative rounded-2xl overflow-hidden group border border-slate-200 aspect-video sm:aspect-4/3">
               <img
-                src="/usg_scan.jpg"
-                alt="Ultrasound & Doppler Examination"
+                src="/rakib_usg.jpg"
+                alt="Dr. Rakib Azad Ultrasound & Doppler Examination"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
@@ -234,8 +234,8 @@ export default function DoctorProfile({ onBookClick, lang = 'bn' }) {
 
             <div className="relative rounded-2xl overflow-hidden group border border-slate-200 aspect-video sm:aspect-4/3">
               <img
-                src="/diabetes_care.jpg"
-                alt="Diabetes Counseling & Glycemic Control"
+                src="/rakib_diabetes.jpg"
+                alt="Dr. Rakib Azad Diabetes Counseling & Glycemic Control"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />

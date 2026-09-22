@@ -43,12 +43,12 @@ export default function ContactLocation({ lang = 'bn' }) {
               📍
             </div>
             <h3 className={`text-lg font-bold text-slate-900 ${isBn ? 'font-bengali' : 'font-sans'}`}>
-              {isBn ? 'রাজশাহী চেম্বার ঠিকানা' : 'Rajshahi Chamber Location'}
+              {isBn ? 'ডক্টরস ক্লিনিক ও চেম্বার' : "Doctor's Clinic & Chamber"}
             </h3>
             <p className={`text-xs text-slate-600 leading-relaxed ${isBn ? 'font-bengali' : 'font-sans'}`}>
               {isBn
-                ? 'ঝাউতলা মোড়, লক্ষ্মীপুর (পপুলার ডায়াগনস্টিক সেন্টার সংলগ্ন), রাজশাহী।'
-                : 'Jhaw Tola Mor, Laxmipur (Near Popular Diagnostic Centre), Rajshahi.'}
+                ? "ডক্টরস ক্লিনিক অ্যান্ড ডায়াগনস্টিক সেন্টার, লক্ষ্মীপুর মোড়, রাজশাহী।"
+                : "Doctor's Clinic & Diagnostic Centre, Laxmipur More, Rajshahi."}
             </p>
             <span className="text-[11px] font-bold text-teal-700 block">
               {isBn ? 'শনিবার - বুধবার (বিকাল ৪:০০ - রাত ৮:০০)' : 'Sat - Wed (4:00 PM - 8:00 PM)'}
@@ -189,53 +189,61 @@ export default function ContactLocation({ lang = 'bn' }) {
             )}
           </div>
 
-          {/* Chamber Location Details & Visual Photo Banner */}
+          {/* Chamber Location Details & Google Map Embed */}
           <div className="lg:col-span-6 space-y-6">
             <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
-              <h3 className={`text-xl font-extrabold text-slate-900 ${isBn ? 'font-bengali' : 'font-sans'}`}>
-                {isBn ? 'চেম্বার লোকেশন ও পরিদর্শন' : 'Chamber Location & Visit'}
-              </h3>
-              <p className={`text-xs text-slate-600 leading-relaxed ${isBn ? 'font-bengali' : 'font-sans'}`}>
-                {isBn
-                  ? 'রাজশাহী মেডিকেল হাবের কেন্দ্রস্থল লক্ষ্মীপুর মোড়ে অবস্থিত। আধুনিক ও স্বাস্থ্যকর পরিবেশে পরামর্শ নিন।'
-                  : 'Located centrally in Rajshahi medical hub at Laxmipur More near RMCH.'}
-              </p>
-
-              {/* Chamber Photo with interactive Overlay */}
-              <div className="w-full h-64 rounded-2xl overflow-hidden border border-slate-200 relative group">
-                <img
-                  src="/chamber.jpg"
-                  alt="Dr Chamber Location"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent flex flex-col justify-end p-5 text-white">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-xs font-bold text-teal-300">
-                      {isBn ? 'পপুলার ডায়াগনস্টিক সংলগ্ন, রাজশাহী' : 'Popular Diagnostic Adjacent, Rajshahi'}
-                    </span>
-                  </div>
-                  <h4 className="font-extrabold text-base text-white">
-                    {isBn ? 'ঝাউতলা মোড়, লক্ষ্মীপুর, রাজশাহী' : 'Jhaw Tola Mor, Laxmipur, Rajshahi'}
-                  </h4>
-                  <div className="pt-3 flex flex-wrap gap-2">
-                    <a
-                      href="https://maps.google.com/?q=Rajshahi+Laxmipur+More"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-md transition inline-flex items-center gap-1.5"
-                    >
-                      <span>📍 {isBn ? 'গুগল ম্যাপে দেখুন' : 'Google Maps Direction'}</span>
-                      <span>↗</span>
-                    </a>
-                    <a
-                      href="tel:+8801700000000"
-                      className="px-3.5 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 backdrop-blur-xs text-white font-bold text-xs transition inline-flex items-center gap-1"
-                    >
-                      <span>📞 {isBn ? 'সরাসরি কল করুন' : 'Call Chamber'}</span>
-                    </a>
-                  </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className={`text-xl font-extrabold text-slate-900 ${isBn ? 'font-bengali' : 'font-sans'}`}>
+                    {isBn ? 'গুগল ম্যাপ ও চেম্বার লোকেশন' : 'Chamber Location & Google Map'}
+                  </h3>
+                  <p className={`text-xs text-slate-600 mt-1 ${isBn ? 'font-bengali' : 'font-sans'}`}>
+                    {isBn
+                      ? 'ডক্টরস ক্লিনিক অ্যান্ড ডায়াগনস্টিক সেন্টার, লক্ষ্মীপুর মোড়, রাজশাহী।'
+                      : "Doctor's Clinic & Diagnostic Centre, Laxmipur, Rajshahi."}
+                  </p>
                 </div>
+                <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>{isBn ? 'খোলা আছে' : 'Open'}</span>
+                </div>
+              </div>
+
+              {/* Embedded Google Map */}
+              <div className="w-full h-80 rounded-2xl overflow-hidden border border-slate-200 relative shadow-inner">
+                <iframe
+                  title="Doctor's clinic & Diagnostic centre Location"
+                  src="https://maps.google.com/maps?q=24.3725626,88.5775434&hl=bn&z=17&output=embed"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full"
+                />
+              </div>
+
+              {/* Action Direct Links */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <a
+                  href="https://www.google.com/maps/place/Doctor's+clinic+%26+Diagnostic+centre/@24.3725626,88.5775434,17z/data=!4m14!1m7!3m6!1s0x39fbeffe4cfafe91:0xea7f49d26d98af77!2sDoctor's+clinic+%26+Diagnostic+centre!8m2!3d24.3725626!4d88.5775434!16s%2Fg%2F11rn0y5mx_!3m5!1s0x39fbeffe4cfafe91:0xea7f49d26d98af77!8m2!3d24.3725626!4d88.5775434!16s%2Fg%2F11rn0y5mx_?entry=ttu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-md shadow-teal-600/20 transition inline-flex items-center gap-2"
+                >
+                  <span>📍 {isBn ? 'গুগল ম্যাপে বড় করে দেখুন' : 'Open in Google Maps App'}</span>
+                  <span>↗</span>
+                </a>
+
+                <a
+                  href="https://www.google.com/maps/dir/?api=1&destination=24.3725626,88.5775434"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-300 transition inline-flex items-center gap-1.5"
+                >
+                  <span>🧭 {isBn ? 'ডিরেকশন / রাস্তা দেখুন' : 'Get Directions'}</span>
+                </a>
               </div>
             </div>
           </div>
